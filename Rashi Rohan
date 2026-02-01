@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tere Hawaale ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Georgia', serif;
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+        cursor: pointer;
+        transition: background 2s ease;
+    }
+
+    body.dim {
+        background: radial-gradient(circle, #1a1a1a, #000);
+    }
+
+    .card {
+        background: rgba(0, 0, 0, 0.45);
+        padding: 45px;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.55);
+        max-width: 92%;
+        animation: entry 1.5s ease;
+        transition: transform 2s ease;
+    }
+
+    .zoom {
+        transform: scale(1.08);
+    }
+
+    @keyframes entry {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 1.8rem; margin: 18px 0; }
+    p { font-size: 1.25rem; line-height: 1.6; }
+
+    .buttons {
+        position: relative;
+        height: 90px;
+        margin-top: 28px;
+    }
+
+    button {
+        padding: 15px 36px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #yesBtn {
+        background: linear-gradient(45deg, #ffd700, #ffb300);
+        color: #7b0000;
+    }
+
+    #noBtn {
+        background: #fff;
+        color: #7b0000;
+        position: absolute;
+    }
+
+    .love-message {
+        display: none;
+        font-size: 1.6rem;
+        margin-top: 32px;
+        animation: fadeUp 2s ease forwards;
+        line-height: 1.85;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .name {
+        font-size: 2.1rem;
+        font-weight: bold;
+        margin: 10px 0;
+        animation: glow 2s ease infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ffb3c1; }
+        to { text-shadow: 0 0 22px #ff4d6d; }
+    }
+
+    .ring {
+        font-size: 3rem;
+        margin-top: 22px;
+        animation: ringPop 1.5s ease infinite alternate;
+    }
+
+    @keyframes ringPop {
+        from { transform: scale(1); }
+        to { transform: scale(1.15); }
+    }
+
+    .finale {
+        margin-top: 32px;
+        font-size: 1.85rem;
+        font-weight: bold;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 22px;
+        animation: float 7s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(110vh); }
+        100% { transform: translateY(-10vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="tere-hawaale-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+    <h1>Happy Valentine’s Day ❤️</h1>
+
+    <p>
+        Kuch pyaar lafzon ka mohtaaj nahi hota…<br>
+        bas ek naam kaafi hota hai ✨
+    </p>
+
+    <h2>✨ Kya tum mujhse pyaar karti ho? ✨</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">Haan, Dil Se ❤️</button>
+        <button id="noBtn">Nahi 🙈</button>
+    </div>
+
+    <div class="love-message" id="loveMessage">
+        ❤️✨  
+        <div class="name">Rashi…</div>
+
+        *Tere hawaale kar diya hai dil yeh mera…*  
+        <br><br>
+
+        Tum sirf meri mohabbat nahi ho —  
+        <br>
+        **tum meri aadat, meri dua, aur meri har subah ho.**  
+        <br><br>
+
+        Is bheed bhari duniya mein,  
+        mera sukoon sirf tum ho 💫  
+        <br><br>
+
+        <div class="ring">💍</div>
+
+        <div class="finale">
+            Har janam, tum hi.<br><br>
+            I choose you.<br>
+            Every lifetime.
+        </div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+    const bgMusic = document.getElementById("bgMusic");
+    const card = document.getElementById("card");
+
+    document.body.addEventListener("click", () => {
+        bgMusic.play().catch(()=>{});
+    }, { once: true });
+
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 120);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+        document.body.classList.add("dim");
+        card.classList.add("zoom");
+        loveMessage.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }, 400);
+</script>
+
+</body>
+</html>
